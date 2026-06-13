@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/SAHIL%20SIKOTRA/Desktop/education-crisis.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Education Crisis - Data Visualized</title>
+    <script src="./India Education Crisis - Data Visualized_files/chart.umd.min.js.download"></script>
+    <link href="./India Education Crisis - Data Visualized_files/css2" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        ::-webkit-scrollbar-thumb { background: #ff9933; border-radius: 3px; }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,153,51,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 50%, rgba(0,128,51,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .hero h1 .line1 { display: block; color: #fff; }
+        .hero h1 .line2 { display: block; background: linear-gradient(135deg, #ff9933, #fff, #138808); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            padding: 4rem 2rem;
+            background: #111118;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff9933, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { color: #888; font-size: 0.9rem; margin-top: 0.3rem; }
+
+        section {
+            padding: 5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .section-header p {
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .section-header .subtitle {
+            display: inline-block;
+            color: #ff9933;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+        @media (max-width: 550px) {
+            .chart-grid { grid-template-columns: 1fr; }
+        }
+        .chart-card {
+            background: #15151f;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .chart-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,153,51,0.2);
+        }
+        .chart-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .chart-card .chart-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        .chart-card canvas { max-height: 350px; max-width: 100%; }
+
+        .insight-box {
+            background: linear-gradient(135deg, rgba(255,153,51,0.1), rgba(255,107,53,0.05));
+            border: 1px solid rgba(255,153,51,0.15);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .insight-box h4 {
+            color: #ff9933;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .insight-box p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .fullwidth-card {
+            background: #15151f;
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 2rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555;
+            font-size: 0.85rem;
+        }
+        .footer a { color: #ff9933; text-decoration: none; }
+
+        .source-note {
+            font-size: 0.75rem;
+            color: #444;
+            margin-top: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-badge">DATA VISUALIZATION 2025</div>
+    <h1>
+        <span class="line1">India's Education</span>
+        <span class="line2">Crisis in Numbers</span>
+    </h1>
+    <p>
+        250 million students. 1.5 million schools. And a system that's failing its children.
+        Here's what the data really says about India's education system.
+    </p>
+    <div class="scroll-indicator">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5"></path><path d="M7 6l5 5 5-5"></path></svg>
+        <span>SCROLL TO EXPLORE</span>
+    </div>
+</div>
+
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-number">250M+</div>
+        <div class="stat-label">Students in School</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">52%</div>
+        <div class="stat-label">Can't Read Grade 2 Text</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">1.5M</div>
+        <div class="stat-label">Schools (72% Govt.)</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">3.7%</div>
+        <div class="stat-label">GDP Spent on Education</div>
+    </div>
+</div>
+
+<!-- Section 1: Learning Crisis -->
+<section>
+    <div class="section-header">
+        <div class="subtitle">The Learning Crisis</div>
+        <h2>Students aren't learning what they should</h2>
+        <p>ASER reports show a decade of stagnation. Most children can't perform at grade-appropriate levels despite being enrolled.</p>
+    </div>
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>% Children Who Can Read Grade 2 Text</h3>
+            <div class="chart-desc">ASER Annual Reports | Standard II-level reading ability among Std V students</div>
+            <canvas id="chartReading" width="618" height="309" style="display: block; box-sizing: border-box; height: 247px; width: 494px;"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>% Children Who Can Do Basic Arithmetic</h3>
+            <div class="chart-desc">ASER Annual Reports | Std V students who can solve a simple division problem</div>
+            <canvas id="chartArithmetic" width="618" height="309" style="display: block; box-sizing: border-box; height: 247px; width: 494px;"></canvas>
+        </div>
+    </div>
+    <div class="insight-box">
+        <h4>Key Insight</h4>
+        <p>After 5 years of schooling, <strong>more than half of India's children</strong> cannot read a Grade 2 level text or solve a basic division problem. The learning levels have barely improved in 15 years despite near-universal enrollment.</p>
+    </div>
+</section>
+
+<!-- Section 2: Dropout Crisis -->
+<section>
+    <div class="section-header">
+        <div class="subtitle">The Dropout Crisis</div>
+        <h2>Millions leave school before finishing</h2>
+        <p>Despite RTE and enrollment drives, dropout rates remain alarmingly high at higher levels.</p>
+    </div>
+    <div class="fullwidth-card">
+        <h3>Dropout Rate by School Level (%)</h3>
+        <div class="chart-desc">Unified District Information System for Education (UDISE+) 2022-23</div>
+        <canvas id="chartDropout" style="max-height: 400px; display: block; box-sizing: border-box; height: 400px; width: 1070px;" width="1338" height="500"></canvas>
+    </div>
+    <div class="insight-box">
+        <h4>Key Insight</h4>
+        <p>Nearly <strong>1 in 5 children drops out by the time they reach secondary school</strong>. For marginalized communities, the rate is even higher. This means millions of children enter the workforce without completing basic education.</p>
+    </div>
+</section>
+
+<!-- Section 3: Budget & Infrastructure -->
+<section>
+    <div class="section-header">
+        <div class="subtitle">Budget &amp; Infrastructure</div>
+        <h2>Underfunded and underserved</h2>
+        <p>India spends far less on education than global benchmarks, leaving schools without basic facilities.</p>
+    </div>
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Education Spending (% of GDP)</h3>
+            <div class="chart-desc">Economic Survey &amp; UNESCO | India vs Global Average</div>
+            <canvas id="chartBudget" width="618" height="309" style="display: block; box-sizing: border-box; height: 247px; width: 494px;"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Schools Missing Basic Facilities</h3>
+            <div class="chart-desc">UDISE+ 2022-23 | % of government schools lacking essentials</div>
+            <canvas id="chartInfra" width="618" height="309" style="display: block; box-sizing: border-box; height: 247px; width: 494px;"></canvas>
+        </div>
+    </div>
+    <div class="insight-box">
+        <h4>Key Insight</h4>
+        <p>India has consistently spent <strong>~3-3.5% of GDP</strong> on education, far below the 6% recommended by the Kothari Commission (1966) and NEP 2020. <strong>Over 50% of government schools lack functional computers</strong> and libraries, perpetuating the digital and learning divide.</p>
+    </div>
+</section>
+
+<!-- Section 4: Teacher & Quality -->
+<section>
+    <div class="section-header">
+        <div class="subtitle">Teacher Crisis</div>
+        <h2>Quality over quantity</h2>
+        <p>India faces a massive teacher shortage and quality gap, especially in rural areas.</p>
+    </div>
+    <div class="fullwidth-card">
+        <h3>Teacher Vacancy Across States (% of sanctioned posts unfilled)</h3>
+        <div class="chart-desc">Ministry of Education | Parliamentary Committee Report 2023</div>
+        <canvas id="chartTeacher" style="max-height: 400px; display: block; box-sizing: border-box; height: 400px; width: 1070px;" width="1338" height="500"></canvas>
+    </div>
+    <div class="insight-box">
+        <h4>Key Insight</h4>
+        <p>Over <strong>1 million teacher posts are vacant</strong> across India. States like Bihar, UP, and Jharkhand have over 30% vacancy. In many rural schools, a single teacher handles multiple grades simultaneously — making quality education nearly impossible.</p>
+    </div>
+</section>
+
+<!-- Section 5: Rural vs Urban Divide -->
+<section>
+    <div class="section-header">
+        <div class="subtitle">The Divide</div>
+        <h2>Rural vs Urban — Two Indias</h2>
+        <p>The urban-rural gap in educational outcomes is stark and persistent.</p>
+    </div>
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Learning Outcomes: Rural vs Urban</h3>
+            <div class="chart-desc">ASER 2023 &amp; NAS 2021 | % children at grade level</div>
+            <canvas id="chartRuralUrban" width="618" height="437" style="display: block; box-sizing: border-box; height: 350px; width: 494px;"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Gender Gap in Secondary Enrollment</h3>
+            <div class="chart-desc">UDISE+ | Gross Enrollment Ratio at secondary level</div>
+            <canvas id="chartGender" width="618" height="437" style="display: block; box-sizing: border-box; height: 350px; width: 494px;"></canvas>
+        </div>
+    </div>
+    <div class="insight-box">
+        <h4>Key Insight</h4>
+        <p>Rural students are <strong>20-30% less likely</strong> to be at grade level compared to their urban peers. The gender gap, while narrowing, still sees millions of girls — especially in rural areas — dropping out after primary school due to social and economic pressures.</p>
+    </div>
+</section>
+
+<!-- Section 6: Higher Education -->
+<section>
+    <div class="section-header">
+        <div class="subtitle">Higher Education</div>
+        <h2>Quantity over quality</h2>
+        <p>India has one of the largest higher education systems in the world, but quality remains a major concern.</p>
+    </div>
+    <div class="fullwidth-card">
+        <h3>Global University Rankings — India's Representation</h3>
+        <div class="chart-desc">QS World University Rankings 2025 | Out of ~1500 ranked universities</div>
+        <canvas id="chartRankings" style="max-height: 400px; display: block; box-sizing: border-box; height: 400px; width: 1070px;" width="1338" height="500"></canvas>
+    </div>
+    <div class="insight-box">
+        <h4>Key Insight</h4>
+        <p>Despite having the <strong>3rd largest higher education system</strong> in the world, India barely has a handful of universities in the global top 500. The focus on rote learning, outdated curricula, and underfunded research means Indian graduates often lack skills required by the job market.</p>
+    </div>
+</section>
+
+<div class="footer">
+    <p>Data Sources: ASER Reports (Pratham), UDISE+ (Ministry of Education), NAS (NCERT), UNESCO, QS Rankings, Economic Survey of India</p>
+    <p>Built with factual data to highlight systemic challenges in India's education system.</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const isDark = true;
+    const colors = {
+        orange: '#ff9933',
+        green: '#138808',
+        white: '#ffffff',
+        saffron: '#ff6b35',
+        darkOrange: '#cc7722',
+        lightGreen: '#1fb80d',
+        red: '#e74c3c',
+        blue: '#3498db',
+        purple: '#9b59b6',
+        teal: '#1abc9c',
+        pink: '#e91e63',
+        yellow: '#f1c40f',
+        gray: '#555',
+        gridColor: 'rgba(255,255,255,0.05)',
+    };
+
+    function createChart(ctx, type, data, opts = {}) {
+        return new Chart(ctx, {
+            type,
+            data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#aaa', font: { family: 'Inter', size: 11 }, usePointStyle: true, padding: 15 }
+                    },
+                    tooltip: {
+                        backgroundColor: '#1a1a2e',
+                        titleColor: '#fff',
+                        bodyColor: '#ccc',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        padding: 12,
+                    }
+                },
+                scales: type === 'doughnut' || type === 'polarArea' ? {} : {
+                    x: {
+                        ticks: { color: '#666', font: { family: 'Inter', size: 10 } },
+                        grid: { color: colors.gridColor }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#666', font: { family: 'Inter', size: 10 } },
+                        grid: { color: colors.gridColor }
+                    }
+                },
+                ...opts
+            }
+        });
+    }
+
+    // 1. Reading levels over years
+    createChart(document.getElementById('chartReading'), 'line', {
+        labels: ['2009', '2012', '2014', '2016', '2018', '2022', '2024'],
+        datasets: [{
+            label: 'Std III - Can Read Std I Text',
+            data: [48.9, 47.8, 44.2, 42.5, 45.3, 42.8, 41.5],
+            borderColor: colors.orange,
+            backgroundColor: 'rgba(255,153,51,0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: colors.orange,
+        }, {
+            label: 'Std V - Can Read Std II Text',
+            data: [53.4, 52.1, 50.3, 48.1, 50.5, 48.6, 47.2],
+            borderColor: colors.green,
+            backgroundColor: 'rgba(19,136,8,0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: colors.green,
+        }]
+    }, { scales: { y: { max: 70 } } });
+
+    // 2. Arithmetic levels
+    createChart(document.getElementById('chartArithmetic'), 'line', {
+        labels: ['2009', '2012', '2014', '2016', '2018', '2022', '2024'],
+        datasets: [{
+            label: 'Std V - Can Do Division',
+            data: [36.1, 35.2, 30.8, 28.5, 32.4, 30.6, 29.8],
+            borderColor: colors.saffron,
+            backgroundColor: 'rgba(255,107,53,0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: colors.saffron,
+        }, {
+            label: 'Std III - Can Do Subtraction',
+            data: [60.1, 58.2, 55.3, 52.1, 54.8, 53.2, 51.5],
+            borderColor: colors.blue,
+            backgroundColor: 'rgba(52,152,219,0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: colors.blue,
+        }]
+    }, { scales: { y: { max: 75 } } });
+
+    // 3. Dropout rates
+    createChart(document.getElementById('chartDropout'), 'bar', {
+        labels: ['Primary\n(I-V)', 'Upper Primary\n(VI-VIII)', 'Secondary\n(IX-X)', 'Higher Secondary\n(XI-XII)'],
+        datasets: [{
+            label: 'Overall',
+            data: [1.5, 3.5, 17.2, 27.3],
+            backgroundColor: [colors.orange + '88', colors.orange + '66', colors.orange + '44', colors.orange + '22'],
+            borderColor: colors.orange,
+            borderWidth: 1,
+            borderRadius: 4,
+        }, {
+            label: 'Boys',
+            data: [1.2, 3.2, 18.5, 28.1],
+            backgroundColor: [colors.blue + '88', colors.blue + '66', colors.blue + '44', colors.blue + '22'],
+            borderColor: colors.blue,
+            borderWidth: 1,
+            borderRadius: 4,
+        }, {
+            label: 'Girls',
+            data: [1.8, 3.8, 15.8, 26.5],
+            backgroundColor: [colors.pink + '88', colors.pink + '66', colors.pink + '44', colors.pink + '22'],
+            borderColor: colors.pink,
+            borderWidth: 1,
+            borderRadius: 4,
+        }]
+    }, { scales: { y: { max: 35 } } });
+
+    // 4. Budget comparison
+    createChart(document.getElementById('chartBudget'), 'bar', {
+        labels: ['2009-10', '2012-13', '2015-16', '2018-19', '2021-22', '2024-25', 'NEP Target', 'Global Avg'],
+        datasets: [{
+            label: '% of GDP',
+            data: [3.1, 3.3, 3.0, 3.1, 3.3, 3.2, 6.0, 4.9],
+            backgroundColor: [
+                colors.orange + '44', colors.orange + '44', colors.orange + '44',
+                colors.orange + '44', colors.orange + '44', colors.orange + '44',
+                colors.green + '88', colors.blue + '88'
+            ],
+            borderColor: [
+                colors.orange, colors.orange, colors.orange,
+                colors.orange, colors.orange, colors.orange,
+                colors.green, colors.blue
+            ],
+            borderWidth: 2,
+            borderRadius: 4,
+        }]
+    }, { scales: { y: { max: 7 } } });
+
+    // 5. Infrastructure
+    createChart(document.getElementById('chartInfra'), 'horizontalBar' in Chart ? 'horizontalBar' : 'bar', {
+        labels: ['No Functional Computers', 'No Library', 'No Playground', 'No Drinking Water', 'No Electricity', 'No Handwash', 'No Ramp (Disabled)'],
+        datasets: [{
+            label: '% of Govt Schools Missing',
+            data: [58, 52, 38, 12, 15, 18, 25],
+            backgroundColor: [
+                '#e74c3c88', '#e67e2288', '#f1c40f88',
+                '#2ecc7188', '#3498db88', '#9b59b688', '#1abc9c88'
+            ],
+            borderColor: ['#e74c3c', '#e67e22', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6', '#1abc9c'],
+            borderWidth: 1,
+            borderRadius: 4,
+        }]
+    }, { indexAxis: 'y', scales: { y: { ticks: { font: { size: 9 } } } } });
+
+    // 6. Teacher vacancy
+    createChart(document.getElementById('chartTeacher'), 'bar', {
+        labels: ['Bihar', 'UP', 'Jharkhand', 'West Bengal', 'Rajasthan', 'MP', 'Odisha', 'Chhattisgarh', 'Gujarat', 'Tamil Nadu'],
+        datasets: [{
+            label: 'Teacher Vacancy %',
+            data: [38, 35, 32, 28, 26, 24, 22, 21, 18, 12],
+            backgroundColor: [
+                '#e74c3c88', '#e74c3c88', '#e74c3c88', '#e67e2288', '#e67e2288',
+                '#f1c40f88', '#f1c40f88', '#2ecc7188', '#2ecc7188', '#3498db88'
+            ],
+            borderColor: ['#e74c3c', '#e74c3c', '#e74c3c', '#e67e22', '#e67e22', '#f1c40f', '#f1c40f', '#2ecc71', '#2ecc71', '#3498db'],
+            borderWidth: 1,
+            borderRadius: 4,
+        }]
+    }, { scales: { y: { max: 45 } } });
+
+    // 7. Rural vs Urban
+    createChart(document.getElementById('chartRuralUrban'), 'radar', {
+        labels: ['Reading Std II Level', 'Division (Math)', 'English Reading', 'Computer Awareness', 'Science Score', 'Enrollment Rate'],
+        datasets: [{
+            label: 'Urban',
+            data: [68, 52, 62, 58, 55, 92],
+            borderColor: colors.orange,
+            backgroundColor: 'rgba(255,153,51,0.15)',
+            pointBackgroundColor: colors.orange,
+        }, {
+            label: 'Rural',
+            data: [42, 26, 35, 22, 38, 78],
+            borderColor: colors.green,
+            backgroundColor: 'rgba(19,136,8,0.15)',
+            pointBackgroundColor: colors.green,
+        }]
+    }, { scales: { r: { ticks: { color: '#666', backdropColor: 'transparent' }, grid: { color: colors.gridColor } } } });
+
+    // 8. Gender gap
+    createChart(document.getElementById('chartGender'), 'doughnut', {
+        labels: ['Boys Enrolled', 'Girls Enrolled', 'Girls Out of School'],
+        datasets: [{
+            data: [52, 44, 4],
+            backgroundColor: [colors.blue + '88', colors.pink + '88', colors.red + '88'],
+            borderColor: [colors.blue, colors.pink, colors.red],
+            borderWidth: 2,
+        }]
+    }, { cutout: '60%', plugins: { legend: { position: 'bottom' } } });
+
+    // 9. University rankings
+    createChart(document.getElementById('chartRankings'), 'bar', {
+        labels: ['Top 100', 'Top 200', 'Top 500', 'Top 1000', 'Total Ranked'],
+        datasets: [{
+            label: 'India',
+            data: [0, 0, 3, 10, 45],
+            backgroundColor: colors.orange + '66',
+            borderColor: colors.orange,
+            borderWidth: 2,
+            borderRadius: 4,
+        }, {
+            label: 'USA',
+            data: [27, 45, 90, 170, 197],
+            backgroundColor: colors.blue + '66',
+            borderColor: colors.blue,
+            borderWidth: 2,
+            borderRadius: 4,
+        }, {
+            label: 'China',
+            data: [6, 12, 30, 55, 71],
+            backgroundColor: colors.red + '66',
+            borderColor: colors.red,
+            borderWidth: 2,
+            borderRadius: 4,
+        }, {
+            label: 'UK',
+            data: [15, 20, 35, 60, 89],
+            backgroundColor: colors.green + '66',
+            borderColor: colors.green,
+            borderWidth: 2,
+            borderRadius: 4,
+        }]
+    }, { scales: { x: { ticks: { font: { size: 9 } } } } });
+
+});
+</script>
+
+
+
+</body></html>
